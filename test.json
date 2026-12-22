@@ -1,0 +1,18 @@
+{
+    "Homeops-overall": {
+        "status": "degraded"
+    },
+    "Homeops-api": {
+        "status": "healthy"
+    },
+    "Portainer": {
+        "saturn": "healthy",
+        "Synology1": "unavailable",
+        "Synology2": "healthy",
+        "overall": "degraded"
+    },
+    "Ollama": {
+        "status": "healthy",
+        "version": "0.1.0"
+    }
+}
