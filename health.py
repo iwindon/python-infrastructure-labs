@@ -79,15 +79,31 @@ servers = [
     {"name": "k3s-control", "cpu": 95}
 ]
 
+# non optimal code created during testing
+#def check_servers(servers):
+#    data = []
+#    output = []
+#    i = 0
+#    while i < len(servers):
+#         data.append(servers[i].get("cpu"))
+#         output.append(get_cpu_status({"cpu":data[i]}))
+#         i += 1
+#    return output
+
+#refactored function
 def check_servers(servers):
     data = []
-    output = []
-    i = 0
-    while i < len(servers):
-         data.append(servers[i].get("cpu"))
-         output.append(get_cpu_status({"cpu":data[i]}))
-         i += 1
-    return output
+    for server in servers:
+        data.append(get_cpu_status(server))
+    return data
 
 
-print(check_servers(servers))
+def find_problem_servers(servers):
+    status = []
+    for server in servers:
+        cpu_status = get_cpu_status(server)
+        if cpu_status in ("CRITICAL", "WARNING"):
+            status.append(server.get("name"))
+    return status
+
+print (find_problem_servers(servers))
