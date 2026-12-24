@@ -1,9 +1,6 @@
-from health import classify_memory
-from health import classify_cpu
-from health import get_cpu_status
-from health import check_servers
 import pytest
 
+import health
 
 data = {
 "saturn": "79.9",
@@ -20,8 +17,6 @@ data = {
 "test4": ""
 }
 
-results = classify_memory(data)
-
 @pytest.mark.parametrize("value, expected", [
     (79.9, "HEALTHY"),
     (80.0, "WARNING"),
@@ -33,25 +28,27 @@ results = classify_memory(data)
 
 def test_memory_classification(value, expected):
     data = {"test-server": value}
-    results = classify_memory(data)
+    results = health.classify_memory(data)
     assert results["test-server"] == expected
 
-
 def test_healthy_memory():
-
+    results = health.classify_memory(data)
     assert results["saturn"] == "HEALTHY"
     assert results["test1"] == "HEALTHY"
 
 def test_warning_memory():
+    results = health.classify_memory(data)
     assert results["tethys"] == "WARNING"
     assert results["pandora"] == "WARNING"
 
 def test_critical_memory():
+    results = health.classify_memory(data)
     assert results["dns-primary"] == "CRITICAL"
     assert results["dns-secondary"] == "CRITICAL"
     assert results["test2"] == "CRITICAL"
 
 def test_unknown_memory():
+    results = health.classify_memory(data)
     assert results["media-server"] == "UNKNOWN"
     assert results["backup-server"] == "UNKNOWN"
     assert results["panther"] == "UNKNOWN"
@@ -75,7 +72,7 @@ def test_unknown_memory():
 ])
 
 def test_classify_cpu(value, expected):
-    data = classify_cpu(value)
+    data = health.classify_cpu(value)
     assert data == expected
 
 @pytest.mark.parametrize("value, expected", [
@@ -87,7 +84,7 @@ def test_classify_cpu(value, expected):
 ])
 
 def test_get_cpu_status(value, expected):
-    result = get_cpu_status(value)
+    result = health.get_cpu_status(value)
     assert result == expected
 
 @pytest.mark.parametrize("value, expected", [
@@ -95,7 +92,7 @@ def test_get_cpu_status(value, expected):
 ])
 
 def test_check_servers_multiple(value, expected):
-    result = check_servers(value)
+    result = health.check_servers(value)
     assert result == expected
 
 @pytest.mark.parametrize("value, expected", [
@@ -103,5 +100,16 @@ def test_check_servers_multiple(value, expected):
 ])
 
 def test_check_servers_empty(value, expected):
-    result = check_servers(value)
+    result = health.check_servers(value)
+    assert result == expected
+
+@pytest.mark.parametrize("value, expected", [
+    ([{"name": "saturn", "cpu": 45}, {"name": "plex-nas", "cpu": 85}, {"name": "k3s-control", "cpu": 95}], ["plex-nas", "k3s-control"]),
+    ([{"name": "saturn", "cpu": 20}, {"name": "plex-nas", "cpu": 40}, {"name": "k3s-control", "cpu": 60}], []),
+    ([{"name": "saturn", "cpu": 90}, {"name": "plex-nas", "cpu": 95}, {"name": "k3s-control", "cpu": 100}], ["saturn", "plex-nas", "k3s-control"]),
+    ([], [])
+])
+
+def test_find_problem_servers(value, expected):
+    result = health.find_problem_servers(value)
     assert result == expected
