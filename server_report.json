@@ -1,0 +1,17 @@
+[
+    {
+        "name": "saturn",
+        "cpu": 45,
+        "status": "HEALTHY"
+    },
+    {
+        "name": "plex-nas",
+        "cpu": 85,
+        "status": "WARNING"
+    },
+    {
+        "name": "k3s-control",
+        "cpu": 95,
+        "status": "CRITICAL"
+    }
+]

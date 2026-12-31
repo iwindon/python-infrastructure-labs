@@ -1,0 +1,5 @@
+[
+  {"name": "saturn", "cpu": 45},
+  {"name": "plex-nas", "cpu": 85},
+  {"name": "k3s-control", "cpu": 95}
+]
