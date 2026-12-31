@@ -65,16 +65,27 @@ def find_pairs(numbers, target):
 def closest_pair(numbers):
     lowest_pair = []
     lowest_num = None
+    if len(numbers) < 2:
+        return None
     for i in range(len(numbers)):
         for j in range(i + 1, len(numbers)):
             answer = abs(numbers[i] - numbers[j])
             if lowest_num is None or answer < lowest_num:
                 lowest_pair = [numbers[i], numbers[j]]
                 lowest_num = answer
+            elif answer == lowest_num:
+                lowest_pair.sort()
+                current_pair = [numbers[i], numbers[j]]
+                current_pair.sort()
+                if current_pair < lowest_pair:
+                    lowest_pair = current_pair
     lowest_pair.sort()
     return lowest_pair
 
 print(closest_pair([10, 3, 20, 8, 15]))
+print(closest_pair([]))
+print(closest_pair([7]))
+print(closest_pair([5, 3, 1]))
 
 #print(find_pairs([1, 2, 3, 4, 5], 6))
 #print(two_sum([2, 7, 11, 15], 13))
