@@ -82,6 +82,16 @@ def closest_pair(numbers):
     lowest_pair.sort()
     return lowest_pair
 
+def two_sum_optimized(numbers, target):
+    seen = {}
+    for num in numbers:
+        complement = target - num
+        if complement in seen:
+            answer = [complement, num]
+            answer.sort()
+            return answer
+        seen[num] = True
+
 print(closest_pair([10, 3, 20, 8, 15]))
 print(closest_pair([]))
 print(closest_pair([7]))
@@ -103,3 +113,8 @@ print(closest_pair([5, 3, 1]))
 # Find the least frequent number; return the largest if tied.
 #input = [7, 7, 3, 3, 3, 9, 9, 9, 4, 5]
 #print(least_frequent(input))
+
+numbers = [4, 6, 3, 8]
+target = 11
+
+print(two_sum_optimized(numbers, target))
